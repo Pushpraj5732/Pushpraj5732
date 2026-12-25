@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 108" width="400" height="108" role="img">
+<title>QuantFlow</title>
+<rect width="400" height="108" rx="10" fill="#0d2335"/>
+<path d="M20 25h34" stroke="#ffb270" stroke-width="4"/>
+<text x="18" y="75" font-family="Segoe UI,Arial,sans-serif" font-weight="bold" font-size="32" fill="#f4faff">QuantFlow</text>
+<g fill="#ffb270" stroke="#ffb270"><path d="M242 76l20-22 18 9 16-24 21 7 24-23 27 7 14-18" stroke-width="3" fill="none"/><rect x="240" y="75" width="11" height="19" fill-opacity=".35" stroke="none"/><rect x="258" y="64" width="11" height="30" fill-opacity=".35" stroke="none"/><rect x="276" y="69" width="11" height="25" fill-opacity=".35" stroke="none"/><rect x="294" y="53" width="11" height="41" fill-opacity=".35" stroke="none"/><rect x="312" y="58" width="11" height="36" fill-opacity=".35" stroke="none"/><rect x="330" y="40" width="11" height="54" fill-opacity=".35" stroke="none"/><rect x="348" y="46" width="11" height="48" fill-opacity=".35" stroke="none"/><rect x="366" y="32" width="11" height="62" fill-opacity=".35" stroke="none"/></g></svg>

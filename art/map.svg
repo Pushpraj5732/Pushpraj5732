@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 108" width="400" height="108" role="img">
+<title>CivicFix</title>
+<rect width="400" height="108" rx="10" fill="#0d2335"/>
+<path d="M20 25h34" stroke="#8dcaff" stroke-width="4"/>
+<text x="18" y="75" font-family="Segoe UI,Arial,sans-serif" font-weight="bold" font-size="32" fill="#f4faff">CivicFix</text>
+<g fill="#8dcaff" stroke="#8dcaff"><path d="M234 3l80 103M267 0l54 63 64-48M248 71l94-67M302 105l91-70M357 56l29 41" stroke-width="5" fill="none" opacity=".3"/><circle cx="317" cy="59" r="29" fill-opacity=".12"/><circle cx="317" cy="59" r="16" fill-opacity=".25"/><circle cx="317" cy="59" r="7"/></g></svg>

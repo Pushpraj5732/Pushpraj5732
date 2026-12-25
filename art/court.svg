@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 334" width="1040" height="334" role="img">
+<title>Pushpraj · Full-stack development and computer vision</title>
+<desc>A badminton player reaches for a shuttle. A skeletal overlay traces the racket arm.</desc>
+<defs>
+ <linearGradient id="bg" x2="1" y2=".3"><stop stop-color="#091528"/><stop offset="1" stop-color="#073d46"/></linearGradient>
+ <radialGradient id="light"><stop stop-color="#23e6ba" stop-opacity=".26"/><stop offset="1" stop-color="#23e6ba" stop-opacity="0"/></radialGradient>
+ <pattern id="grid" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M28 0H0V28" fill="none" stroke="#80e5ee" stroke-opacity=".08"/></pattern>
+ <pattern id="mesh" width="5" height="5" patternUnits="userSpaceOnUse"><path d="M5 0H0V5" stroke="#ffdb95" stroke-width="1" fill="none"/></pattern>
+ <style>
+ text{font-family:'Segoe UI',Arial,sans-serif}
+ .mono{font-family:Consolas,monospace;letter-spacing:2px}
+ .trace{animation:trail 5s ease-in-out infinite}
+ .dot{animation:ping 2.4s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+ @keyframes trail{0%,100%{stroke-dashoffset:360}55%,85%{stroke-dashoffset:0}}
+ @keyframes ping{50%{transform:scale(1.8);opacity:.2}}
+ @media(prefers-reduced-motion:reduce){*{animation:none!important}}
+ </style>
+</defs>
+<rect width="1040" height="334" rx="22" fill="url(#bg)"/>
+<rect x="532" y="8" width="495" height="318" fill="url(#grid)"/>
+<circle cx="793" cy="165" r="230" fill="url(#light)"/>
+<g fill="none" stroke="#83ebdd" opacity=".28">
+<path d="M453 320L656 203H995M580 327L714 203M535 273H1030M642 214H1030M1002 328L934 203M489 310H1030"/>
+<path d="M830 203V326M610 240H1004" stroke-dasharray="4 7"/>
+</g>
+<g transform="translate(52 0)">
+<path d="M0 60h34" stroke="#65f3ce" stroke-width="4"/>
+<text class="mono" x="48" y="66" fill="#65f3ce" font-size="17">DEVELOPER PORTFOLIO</text>
+<text x="-4" y="163" fill="#f4fafb" font-size="88" font-weight="700" letter-spacing="-4">Pushpraj<tspan fill="#ffac69">.</tspan></text>
+<text y="214" fill="#d7e9ee" font-size="26">Full-stack development &amp; computer vision</text>
+<text class="mono" y="275" fill="#8cc8cc" font-size="16">TYPESCRIPT   /   PYTHON   /   JAVA</text>
+</g>
+<g fill="none" stroke-linecap="round">
+<path d="M644 184Q611 37 836 29" stroke="#80ead8" stroke-width="2" opacity=".4" stroke-dasharray="3 9"/>
+<path class="trace" d="M644 184Q611 37 836 29" stroke="#68ffcd" stroke-width="3" stroke-dasharray="360"/>
+<path d="M751 131L728 86L797 61M774 137L817 158L861 132M768 193L703 223L659 282M778 191L835 229L896 267" stroke="#062338" stroke-width="24" stroke-linejoin="round"/>
+<path d="M746 123Q766 107 790 129L803 193L757 207L735 146Z" fill="#0b3045" stroke="#1d6272" stroke-width="3"/>
+<path d="M755 131L728 86L797 61M755 131L780 134L817 158L861 132M780 134L790 192L835 229L896 267L920 266M755 131L764 194L703 223L659 282L636 287M764 194L790 192" stroke="#74efcc" stroke-width="4" stroke-linejoin="round"/>
+<path d="M756 119l-4-13" stroke="#60dfbf" stroke-width="6"/>
+<circle cx="750" cy="96" r="17" fill="#103149" stroke="#74efcc" stroke-width="3"/>
+<path d="M754 95l13-5" stroke="#ffc180" stroke-width="3"/>
+<path d="M797 61L842 39" stroke="#fee4b7" stroke-width="4"/>
+<ellipse cx="861" cy="31" rx="22" ry="14" transform="rotate(-23 861 31)" fill="url(#mesh)" stroke="#ffac69" stroke-width="3"/>
+<path d="M882 37Q938 56 1005 164" stroke="#ffc489" stroke-width="2" stroke-dasharray="5 7"/>
+<g transform="translate(943 79) rotate(43)"><path d="M0 0l-25-11v22z" fill="#fff2d1"/><circle r="6" fill="#ff985a"/></g>
+</g>
+<g fill="#d4fff0" stroke="#0c776e" stroke-width="2">
+<circle cx="755" cy="131" r="6"/>
+<circle cx="728" cy="86" r="6"/>
+<circle cx="797" cy="61" r="6"/>
+<circle cx="780" cy="134" r="6"/>
+<circle cx="817" cy="158" r="6"/>
+<circle cx="861" cy="132" r="6"/>
+<circle cx="764" cy="194" r="6"/>
+<circle cx="790" cy="192" r="6"/>
+<circle cx="703" cy="223" r="6"/>
+<circle cx="835" cy="229" r="6"/>
+<circle cx="659" cy="282" r="6"/>
+<circle cx="896" cy="267" r="6"/>
+</g>
+<circle class="dot" cx="797" cy="61" r="10" fill="none" stroke="#ffbb71" stroke-width="2"/>
+<text class="mono" x="894" y="311" font-size="13" fill="#88e9d0">EKAGRATA</text>
+</svg>

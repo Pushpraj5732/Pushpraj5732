@@ -4,6 +4,18 @@ from check import check, check_anchor
 
 
 class PortfolioTests(unittest.TestCase):
+    def test_html_project_cards(self):
+        card = '<a href="https://github.com/Pushpraj5732/robo"><img src="./art/smash.svg" alt="EKAGRATA"></a>'
+        self.assertIn('/repos/Pushpraj5732/robo', check(self.projects + card))
+
+    def test_require_accessible_art(self):
+        with self.assertRaises(ValueError):
+            check(self.projects + '<img src="./art/map.svg">')
+
+    def test_missing_art(self):
+        with self.assertRaises(FileNotFoundError):
+            check(self.projects + '<img src="./art/missing.svg" alt="Missing">')
+
     root = 'https://github.com/Pushpraj5732/'
     projects = ' '.join(f'[project](https://github.com/Pushpraj5732/{n})' for n in ('one','two','three'))
 

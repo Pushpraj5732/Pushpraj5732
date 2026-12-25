@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 108" width="400" height="108" role="img">
+<title>EKAGRATA</title>
+<rect width="400" height="108" rx="10" fill="#0d2335"/>
+<path d="M20 25h34" stroke="#72f3cc" stroke-width="4"/>
+<text x="18" y="75" font-family="Segoe UI,Arial,sans-serif" font-weight="bold" font-size="32" fill="#f4faff">EKAGRATA</text>
+<g fill="#72f3cc" stroke="#72f3cc"><path d="M258 89Q290 4 372 25" fill="none" stroke-dasharray="3 6"/><path d="M278 85L302 63L316 37L353 26M302 63L337 74L358 56" stroke-width="4" fill="none"/><circle cx="278" cy="85" r="5"/><circle cx="302" cy="63" r="5"/><circle cx="316" cy="37" r="5"/><circle cx="353" cy="26" r="5"/><circle cx="337" cy="74" r="5"/><circle cx="358" cy="56" r="5"/></g></svg>
