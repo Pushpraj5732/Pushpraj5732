@@ -13,4 +13,5 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
+      - run: python3 -m unittest -v
       - run: python3 check.py
