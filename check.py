@@ -1,10 +1,29 @@
 """Check that every project link points to a real public GitHub resource."""
 from pathlib import Path
 from urllib.request import Request, urlopen
-from urllib.parse import urlparse
+from urllib.parse import urlparse, unquote
+from html.parser import HTMLParser
 import json
 import re
 import sys
+
+class Anchors(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.ids = set()
+
+    def handle_starttag(self, tag, attrs):
+        for name, value in attrs:
+            if name == 'id' and value:
+                self.ids.add(value)
+
+
+def check_anchor(html, fragment):
+    parser = Anchors()
+    parser.feed(html)
+    if not {fragment, 'user-content-' + fragment} & parser.ids:
+        raise ValueError(f'Missing README section: #{fragment}')
+
 
 def check(text):
     links = re.findall(r'\]\(([^)]+)\)', text)
@@ -17,10 +36,14 @@ def check(text):
             raise ValueError(f'Unexpected portfolio link: {link}')
         owner, repo, *tail = parts
         base = f'/repos/{owner}/{repo}'
+        if url.fragment:
+            if tail:
+                raise ValueError(f'Unsupported section link: {link}')
+            paths.add(base + '/readme#' + unquote(url.fragment))
         if not tail:
             projects.add(repo)
             paths.add(base)
-        elif tail[:2] == ['actions', 'workflows'] and len(tail) in (3, 4):
+        elif tail[:2] == ['actions', 'workflows'] and (len(tail) == 3 or tail[3:] == ['badge.svg']):
             paths.add(base + '/actions/workflows/' + tail[2])
         elif tail[0] in ('tree', 'blob') and len(tail) > 2:
             paths.add(base + '/contents/' + '/'.join(tail[2:]) + '?ref=' + tail[1])
@@ -35,9 +58,16 @@ if __name__ == '__main__':
     for path in paths:
         if '--preview' in sys.argv and path.startswith('/repos/Pushpraj5732/Pushpraj5732/'):
             continue
-        request = Request('https://api.github.com' + path, headers={'User-Agent': 'portfolio-check'})
+        resource, _, fragment = path.partition('#')
+        headers = {'User-Agent': 'portfolio-check'}
+        if fragment:
+            headers['Accept'] = 'application/vnd.github.html+json'
+        request = Request('https://api.github.com' + resource, headers=headers)
         with urlopen(request, timeout=20) as response:
-            item = json.load(response)
-        if isinstance(item, dict) and item.get('private'):
-            raise ValueError(f'Private project: {path}')
+            if fragment:
+                check_anchor(response.read().decode('utf-8'), fragment)
+            else:
+                item = json.load(response)
+                if isinstance(item, dict) and item.get('private'):
+                    raise ValueError(f'Private project: {path}')
         print('OK', path)
