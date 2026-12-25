@@ -6,6 +6,25 @@ from html.parser import HTMLParser
 import json
 import re
 import sys
+from xml.etree import ElementTree
+
+
+class Cards(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.links = []
+
+    def handle_starttag(self, tag, attrs):
+        fields = dict(attrs)
+        if tag == 'a' and 'href' in fields:
+            self.links.append(fields['href'])
+        if tag == 'img':
+            source = fields.get('src', '')
+            if not re.fullmatch(r'\./art/[a-z-]+\.svg', source) or not fields.get('alt'):
+                raise ValueError(f'Expected a local SVG with alt text: {source}')
+            file = Path(__file__).parent / source
+            if ElementTree.parse(file).getroot().tag != '{http://www.w3.org/2000/svg}svg':
+                raise ValueError(f'Invalid SVG: {source}')
 
 class Anchors(HTMLParser):
     def __init__(self):
@@ -26,7 +45,9 @@ def check_anchor(html, fragment):
 
 
 def check(text):
-    links = re.findall(r'\]\(([^)]+)\)', text)
+    cards = Cards()
+    cards.feed(text)
+    links = cards.links + re.findall(r'\]\(([^)]+)\)', text)
     projects = set()
     paths = set()
     for link in links:
